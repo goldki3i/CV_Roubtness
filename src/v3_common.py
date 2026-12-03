@@ -9,7 +9,7 @@ import matplotlib.pyplot as plt
 
 from analyze_robustness import SEVERITIES, CONDITIONS, MODELS, CLASSES, B, BOOT_SEED, DPI, mean_sd  # noqa: F401
 
-project_dir = Path(__file__).resolve().parent
+project_dir = Path(__file__).resolve().parent.parent  # src/의 상위 = 저장소 루트
 RUN = "robustness_train20000_test10000"
 RUN_DIR = project_dir / "results" / RUN
 SEEDS = [42, 43, 44]

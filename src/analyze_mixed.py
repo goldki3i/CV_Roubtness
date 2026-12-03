@@ -1,7 +1,7 @@
 """2부 개선 전후 비교: Clean 학습(1부 cv_C) vs 손상 혼합 학습(step6 cv_C).
 
-  python analyze_mixed.py                 # 본 실험
-  python analyze_mixed.py --quick         # 동작 확인
+  python src/analyze_mixed.py                 # 본 실험
+  python src/analyze_mixed.py --quick         # 동작 확인
 
 판단 기준(사전 고정): mCA가 오르고(Seed 평균) Clean 정확도 하락이 1pp 이내.
 짝지은 비교: Seed별 paired bootstrap 95% CI, McNemar exact(Seed별로 모델x조건 전체에 Holm 보정).

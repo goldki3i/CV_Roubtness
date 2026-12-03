@@ -7,7 +7,7 @@ from torchvision.datasets import CIFAR10
 
 
 # 1. 저장할 폴더 설정
-project_dir = Path(__file__).resolve().parent
+project_dir = Path(__file__).resolve().parent.parent  # src/의 상위 = 저장소 루트
 
 data_dir = project_dir / "data"
 result_dir = project_dir / "results"

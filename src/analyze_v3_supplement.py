@@ -1,6 +1,6 @@
 """TASK v3 보조 분석 (4-2 반박 단계용). 1·2단계 CSV와 기존 혼합 학습 CSV만 읽는다 (특징 행렬·predictions 안 씀).
 
-  python analyze_v3_supplement.py
+  python src/analyze_v3_supplement.py
 
 출력: results/analysis_v3/supplement_*.csv
 - within_condition_rho: 같은 (모델, 조건) 안에서 클래스 10개 사이의 Spearman ρ(P, F1 하락) — 강도 효과를 뺀 H2 점검

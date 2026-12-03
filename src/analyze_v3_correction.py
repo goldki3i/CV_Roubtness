@@ -1,7 +1,7 @@
 """TASK v3 1단계: 기존 결과 보정 (predictions.csv만 사용, cv_C).
 
-  python analyze_v3_correction.py --quick   # 테스트 1,000장, Seed 42만 → results/analysis_v3_quick/
-  python analyze_v3_correction.py           # 본 실행 → results/analysis_v3/
+  python src/analyze_v3_correction.py --quick   # 테스트 1,000장, Seed 42만 → results/analysis_v3_quick/
+  python src/analyze_v3_correction.py           # 본 실행 → results/analysis_v3/
 
 1-1 mCA_NB (Dark 제외) — Ha
 1-2 정확도 우위 vs 강건성 우위 (Drop 차이 paired bootstrap) — Hb

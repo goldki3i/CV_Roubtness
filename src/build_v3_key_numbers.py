@@ -1,6 +1,6 @@
 """TASK v3: 슬라이드·보고서에 쓰는 수치를 CSV에서 직접 뽑아 results/analysis_v3/key_numbers.md와 key_numbers.csv로 저장.
 
-  python build_v3_key_numbers.py
+  python src/build_v3_key_numbers.py
 
 check_v3_consistency.py가 이 표(key_numbers.csv)를 기준으로 보고서 수치를 대조한다.
 """

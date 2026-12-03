@@ -8,7 +8,7 @@ from torchvision.models import resnet50, ResNet50_Weights
 
 
 # 1. 프로젝트 폴더 설정
-project_dir = Path(__file__).resolve().parent
+project_dir = Path(__file__).resolve().parent.parent  # src/의 상위 = 저장소 루트
 result_dir = project_dir / "results"
 result_dir.mkdir(exist_ok=True)
 

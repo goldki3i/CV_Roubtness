@@ -64,11 +64,11 @@
 
 ## 6. 실행
 
-가상환경/conda 환경을 활성화한 뒤 프로젝트 폴더에서 실행한다.
+가상환경/conda 환경을 활성화한 뒤 저장소 루트 폴더에서 실행한다.
 
 ```bash
 python -m pip install -r requirements.txt
-python step5_robustness.py --quick
+python src/step5_robustness.py --quick
 ```
 
 Quick은 코드 흐름 확인용이다(테스트 100장, 학습 seed 1개, 학습 최대 2,000장). Quick 결과를 연구 결과로 사용하지 않는다.
@@ -76,19 +76,19 @@ Quick은 코드 흐름 확인용이다(테스트 100장, 학습 seed 1개, 학�
 Quick이 오류 없이 끝나면 본 실험을 실행한다.
 
 ```bash
-python step5_robustness.py
+python src/step5_robustness.py
 ```
 
 기본 본 실험은 학습 20,000장, 테스트 10,000장, seed 3개, 세 모델, 11개 조건(clean 포함)이다. GPU가 없거나 메모리가 부족하면 batch 크기를 낮춘다.
 
 ```bash
-python step5_robustness.py --batch-size 8
+python src/step5_robustness.py --batch-size 8
 ```
 
 모델별 실행도 가능하다.
 
 ```bash
-python step5_robustness.py --models ResNet50
+python src/step5_robustness.py --models ResNet50
 ```
 
 ## 7. 결과 확인
@@ -97,7 +97,7 @@ python step5_robustness.py --models ResNet50
 
 - `summary.csv`: seed 평균 정확도, seed 표준편차, clean 대비 하락폭, 유지율
 - `per_seed.csv`: seed별 정확도와 Wilson 95% 신뢰구간, 최다 예측 클래스 비율
-- `predictions.csv`: 이미지별 실제/예측 클래스
+- `predictions.csv`: 이미지별 실제/예측 클래스(cv_C 분류기, 모든 seed, `seed` 열 포함)
 - `sample_indices.npz`: 실제 사용한 학습·테스트 이미지 인덱스
 - `settings.txt`: 모델 가중치, 표본 수, seed, 손상 강도, C 탐색 설정
 - `severity_curves.png`: 손상 강도별 정확도 곡선
@@ -110,4 +110,4 @@ python step5_robustness.py --models ResNet50
 - 원본 정확도가 충분히 확보되지 않은 상태에서는 손상으로 인한 하락과 기본 분류 성능 부족을 구분하기 어렵다.
 - DINOv2/CLIP/ResNet50은 구조, 사전학습 데이터·목표, 전처리가 모두 다르다. 결과를 특정 학습 방식 하나의 인과적 우위로 일반화하지 않는다.
 - 손상은 32×32 원본 이미지에 적용한 뒤 모델별 리사이즈/정규화를 거친다. 확대 후 손상과는 다른 실험이다.
-- 이 실험은 깨끗한 이미지로 분류기를 학습하고 손상 이미지로 평가한다. 손상 이미지로 재학습하는 적응/강건 학습 실험은 별도 후속 실험이다.
+- 기본 실험은 깨끗한 이미지로 분류기를 학습하고 손상 이미지로 평가한다. 손상 이미지를 섞어 분류기를 다시 학습하는 개선 실험은 `src/step6_mixed_training.py`이며 결과는 `REPORT.md` 7절에 있다.
