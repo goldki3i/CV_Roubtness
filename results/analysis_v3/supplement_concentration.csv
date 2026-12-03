@@ -1,0 +1,10 @@
+﻿model,condition,ncm_top_share_mean,lr_top_share_mean,ncm_top_classes,lr_top_classes
+ResNet50,noise25,58.60333333333333,37.163333333333334,frog/frog/frog,frog/frog/deer
+ResNet50,blur5,24.080000000000002,27.203333333333333,bird/bird/bird,cat/bird/cat
+ResNet50,blur7,43.333333333333336,44.46,bird/bird/bird,bird/bird/cat
+CLIP,noise25,78.19333333333333,28.263333333333335,frog/frog/frog,bird/bird/cat
+CLIP,blur5,33.74333333333333,20.37,frog/frog/frog,cat/cat/cat
+CLIP,blur7,45.84,34.73,frog/frog/frog,cat/cat/cat
+DINOv2,noise25,33.36333333333334,24.093333333333334,frog/frog/frog,frog/frog/cat
+DINOv2,blur5,14.433333333333332,14.756666666666666,cat/bird/bird,cat/cat/cat
+DINOv2,blur7,18.830000000000002,19.36,bird/bird/bird,cat/cat/cat

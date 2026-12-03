@@ -1,0 +1,21 @@
+대상 CSV 54개, key_numbers 304개
+
+== REPORT.md(v3): 숫자 토큰 245개 / A(key_numbers) 199 / B(CSV 값) 43 / 소수 불일치 0 / 정수 미대조 0
+   소수 불일치: 없음
+   정수 미대조(구조값·개수 여부 수동 확인): 없음
+
+== PRESENTATION_BRIEF.md: 숫자 토큰 256개 / A(key_numbers) 218 / B(CSV 값) 35 / 소수 불일치 0 / 정수 미대조 0
+   소수 불일치: 없음
+   정수 미대조(구조값·개수 여부 수동 확인): 없음
+
+== MORNING_REPORT.md(v3): 숫자 토큰 25개 / A(key_numbers) 14 / B(CSV 값) 5 / 소수 불일치 0 / 정수 미대조 0
+   소수 불일치: 없음
+   정수 미대조(구조값·개수 여부 수동 확인): 없음
+
+가설 판정표(REPORT) vs hypothesis_judgments.csv: 모두 일치
+  H1 판정 '기각' — MORNING 요약에 'H1 기각' 또는 'H1' 근처 표기 확인: 예
+  H3 판정 '기각' — MORNING 요약에 'H3 기각' 또는 'H3' 근처 표기 확인: 예
+  H6 판정 '기각' — MORNING 요약에 'H6 기각' 또는 'H6' 근처 표기 확인: 예
+  Hb 판정 '기각' — MORNING 요약에 'Hb 기각' 또는 'Hb' 근처 표기 확인: 예
+
+결론: 소수 불일치 0개 — 모든 소수 수치가 CSV와 일치

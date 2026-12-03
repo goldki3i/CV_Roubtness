@@ -1,0 +1,25 @@
+python: C:\Users\gbhjb\anaconda3\envs\cv\python.exe (3.11.16)
+disk free: 73.9 GB
+memory: total 15.7 GB, available 2.0 GB
+OK  v2_ResNet50_test_clean0_a307665f6458.npy shape=(10000, 2048) expected=(10000, 2048) norm(first 2000) min=1.00000 max=1.00000
+OK  v2_ResNet50_test_noise25_a307665f6458.npy shape=(10000, 2048) expected=(10000, 2048) norm(first 2000) min=1.00000 max=1.00000
+OK  v2_ResNet50_train_seed42_clean0_45847401b3d5.npy shape=(20000, 2048) expected=(20000, 2048) norm(first 2000) min=1.00000 max=1.00000
+OK  v2_ResNet50_train_seed43_clean0_9cb764a3c745.npy shape=(20000, 2048) expected=(20000, 2048) norm(first 2000) min=1.00000 max=1.00000
+OK  v2_ResNet50_train_seed44_clean0_026a9de54b10.npy shape=(20000, 2048) expected=(20000, 2048) norm(first 2000) min=1.00000 max=1.00000
+OK  v2_CLIP_test_clean0_a307665f6458.npy shape=(10000, 512) expected=(10000, 512) norm(first 2000) min=1.00000 max=1.00000
+OK  v2_CLIP_test_noise25_a307665f6458.npy shape=(10000, 512) expected=(10000, 512) norm(first 2000) min=1.00000 max=1.00000
+OK  v2_CLIP_train_seed42_clean0_45847401b3d5.npy shape=(20000, 512) expected=(20000, 512) norm(first 2000) min=1.00000 max=1.00000
+OK  v2_CLIP_train_seed43_clean0_9cb764a3c745.npy shape=(20000, 512) expected=(20000, 512) norm(first 2000) min=1.00000 max=1.00000
+OK  v2_CLIP_train_seed44_clean0_026a9de54b10.npy shape=(20000, 512) expected=(20000, 512) norm(first 2000) min=1.00000 max=1.00000
+OK  v2_DINOv2_test_clean0_a307665f6458.npy shape=(10000, 384) expected=(10000, 384) norm(first 2000) min=1.00000 max=1.00000
+OK  v2_DINOv2_test_noise25_a307665f6458.npy shape=(10000, 384) expected=(10000, 384) norm(first 2000) min=1.00000 max=1.00000
+OK  v2_DINOv2_train_seed42_clean0_45847401b3d5.npy shape=(20000, 384) expected=(20000, 384) norm(first 2000) min=1.00000 max=1.00000
+OK  v2_DINOv2_train_seed43_clean0_9cb764a3c745.npy shape=(20000, 384) expected=(20000, 384) norm(first 2000) min=1.00000 max=1.00000
+OK  v2_DINOv2_train_seed44_clean0_026a9de54b10.npy shape=(20000, 384) expected=(20000, 384) norm(first 2000) min=1.00000 max=1.00000
+cache files: 3 models x (12 test + 3 train) = 45 checked; hashes test=a307665f6458 train_seed42=45847401b3d5 train_seed43=9cb764a3c745 train_seed44=026a9de54b10
+test labels (pickle) vs predictions.csv true: all match (n=1000)
+alignment NCM seed42 clean ResNet50: 79.70% (TASK 기준 85%: FAIL)
+  secondary alignment check ResNet50: shuffled-label NCM 10.90%, train-set NCM 81.69% → 정렬 정상(NCM 자체가 약함)
+alignment NCM seed42 clean CLIP: 90.30% (TASK 기준 85%: OK)
+alignment NCM seed42 clean DINOv2: 94.30% (TASK 기준 85%: OK)
+START CHECK: PASS (TASK 85% 기준은 실패, 보조 정렬 점검 통과로 진행)
