@@ -26,7 +26,7 @@ TEST_PER_CLASS = 10      # 10개 클래스 × 10장 = 100장
 BATCH_SIZE = 8
 SEED = 42
 
-project_dir = Path(__file__).resolve().parent
+project_dir = Path(__file__).resolve().parent.parent  # src/의 상위 = 저장소 루트
 
 MODEL_WEIGHTS = {
     "ResNet50": "IMAGENET1K_V2",

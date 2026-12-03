@@ -1,7 +1,7 @@
 """1부 결과 검증 (TASK_v2 2절).
 
-  python verify.py                          # results/robustness_train20000_test10000
-  python verify.py --run robustness_quick   # 동작 확인
+  python src/verify.py                          # results/robustness_train20000_test10000
+  python src/verify.py --run robustness_quick   # 동작 확인
 
 필수 검사(실패 시 종료코드 1): 행 수, 중복·결측, predictions로 다시 계산한 정확도 = per_seed cv_C,
 summary 평균 = per_seed 평균, 모든 모델·Seed·조건의 테스트 인덱스가 같음.
@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-project_dir = Path(__file__).resolve().parent
+project_dir = Path(__file__).resolve().parent.parent  # src/의 상위 = 저장소 루트
 SEVERITIES = {"noise": [5, 10, 15, 25], "blur": [3, 5, 7], "dark": [20, 40, 60, 80]}
 CONDITIONS = [("clean", 0)] + [(k, v) for k, vs in SEVERITIES.items() for v in vs]
 C_GRID = [0.01, 0.1, 1, 10, 100, 1000]

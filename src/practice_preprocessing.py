@@ -64,7 +64,7 @@ fig.tight_layout()
 
 
 # 6. 코드 파일이 있는 폴더 아래 results 폴더에 그림 저장
-project_dir = Path(__file__).resolve().parent
+project_dir = Path(__file__).resolve().parent.parent  # src/의 상위 = 저장소 루트
 output_dir = project_dir / "results"
 output_dir.mkdir(exist_ok=True)
 

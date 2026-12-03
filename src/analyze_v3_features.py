@@ -1,7 +1,7 @@
 """TASK v3 0단계 시작 점검 + 2단계 특징 수준 분석 (기존 특징 캐시만 사용, 인코더 실행 없음).
 
-  python analyze_v3_features.py --quick   # 테스트 1,000장(클래스당 100), Seed 42만 → results/analysis_v3_quick/
-  python analyze_v3_features.py           # 본 실행 → results/analysis_v3/
+  python src/analyze_v3_features.py --quick   # 테스트 1,000장(클래스당 100), Seed 42만 → results/analysis_v3_quick/
+  python src/analyze_v3_features.py           # 본 실행 → results/analysis_v3/
 
 먼저 analyze_v3_correction.py를 같은 모드로 실행해 두어야 한다(class_f1.csv, mca_nb_summary.csv 사용).
 

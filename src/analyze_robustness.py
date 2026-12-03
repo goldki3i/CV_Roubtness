@@ -1,10 +1,10 @@
 """1부 결과 분석: mCA, Drop/Retention, 클래스별 recall, 모델 간 짝지은 비교.
 
-입력: results/<run>/summary.csv, per_seed.csv, predictions.csv (step5_robustness_night.py 산출물)
+입력: results/<run>/summary.csv, per_seed.csv, predictions.csv (step5_robustness.py 산출물)
 출력: results/analysis_<run>/ 의 CSV와 figures/ 의 그림
 
-  python analyze_robustness.py                       # 기본 전체 실행 결과
-  python analyze_robustness.py --run robustness_quick  # 동작 확인용
+  python src/analyze_robustness.py                       # 기본 전체 실행 결과
+  python src/analyze_robustness.py --run robustness_quick  # 동작 확인용
 
 통계:
 - mCA = 손상 유형별로 강도 평균을 낸 뒤 3개 유형을 같은 비중으로 평균
@@ -23,7 +23,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import binomtest
 
-project_dir = Path(__file__).resolve().parent
+project_dir = Path(__file__).resolve().parent.parent  # src/의 상위 = 저장소 루트
 SEVERITIES = {"noise": [5, 10, 15, 25], "blur": [3, 5, 7], "dark": [20, 40, 60, 80]}
 CONDITIONS = [("clean", 0)] + [(k, v) for k, vs in SEVERITIES.items() for v in vs]
 MODELS = ["ResNet50", "CLIP", "DINOv2"]
