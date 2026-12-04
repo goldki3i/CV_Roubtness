@@ -1,4 +1,4 @@
-"""TASK v3 보조 분석 (4-2 반박 단계용). 1·2단계 CSV와 기존 혼합 학습 CSV만 읽는다 (특징 행렬·predictions 안 씀).
+"""v3 보조 분석 (주장 반박 단계용). 1·2단계 CSV와 기존 혼합 학습 CSV만 읽는다 (특징 행렬·predictions 안 씀).
 
   python analyze_v3_supplement.py
 

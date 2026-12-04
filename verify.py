@@ -1,4 +1,4 @@
-"""1부 결과 검증 (TASK_v2 2절).
+"""1부 결과 검증.
 
   python verify.py                          # results/robustness_train20000_test10000
   python verify.py --run robustness_quick   # 동작 확인

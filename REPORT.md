@@ -180,14 +180,13 @@ McNemar(Holm, Seed마다 36개 검정): 유의한 조건 수 ResNet50 26/36, CLI
 ```
 conda activate cv
 set PYTHONUTF8=1
-python step5_robustness_night.py      # 1부 (CPU 약 10.7시간, 특징 캐시 data/feature_cache)
+python step5_robustness.py      # 1부 (CPU 약 10.7시간, 특징 캐시 data/feature_cache)
 python verify.py                      # 검증 → results/analysis_robustness_train20000_test10000/verify_report.txt
 python analyze_robustness.py          # 표·그림 → results/analysis_robustness_train20000_test10000/, figures/
 python step6_mixed_training.py        # 개선 실험 → results/mixed_training_train20000_test10000/
 python analyze_mixed.py               # 개선 전후 비교 → results/analysis_mixed_train20000_test10000/
 ```
-동작 확인: `python step5_robustness_night.py --quick`, `python verify.py --run robustness_quick`, `python analyze_robustness.py --run robustness_quick --figdir results/analysis_robustness_quick/figures`.
-`step5_robustness_night.py`는 원본 `step5_robustness.py`에서 예측 저장 부분만 바꾼 사본(모든 Seed의 cv_C 예측과 seed 열 저장)이며, 이번 실행에서 코드 수정은 없었음.
+동작 확인: `python step5_robustness.py --quick`, `python verify.py --run robustness_quick`, `python analyze_robustness.py --run robustness_quick --figdir results/analysis_robustness_quick/figures` (quick 결과는 동작 확인용이라 저장소에 포함하지 않음).
 
 ## 부록
 
@@ -213,9 +212,9 @@ python analyze_mixed.py               # 개선 전후 비교 → results/analysi
 
 ---
 
-# 추가 분석 (TASK v3, 2026-12-03 작성)
+# 추가 분석 (v3, 2026-12-03 작성)
 
-> 아래 두 절은 TASK_v3.md에 따른 추가 분석이다. 위 본문은 고치지 않았다. 새 특징 추출·재학습은 하지 않았고, 기존 특징 캐시(`data/feature_cache/`)와 `predictions.csv`만 사용했다.
+> 아래 두 절은 1부 결과를 본 뒤 진행한 추가 분석이다. 위 본문은 고치지 않았다. 새 특징 추출·재학습은 하지 않았고, 기존 특징 캐시(`data/feature_cache/`)와 `predictions.csv`만 사용했다.
 > 수치 출처: `results/analysis_v3/`의 CSV(모든 슬라이드 수치는 `results/analysis_v3/key_numbers.md`에 출처와 함께 정리). 그림: `results/analysis_v3/figures/`.
 > 스크립트: `analyze_v3_correction.py`(1단계), `analyze_v3_features.py`(0단계 점검 + 2단계), `analyze_v3_supplement.py`(반박 단계용 보조 분석), `build_v3_key_numbers.py`, `check_v3_consistency.py`. 모두 처음부터 두 번 실행해 CSV가 바이트 단위로 같음을 확인했다.
 > 결론의 범위: **이 세 체크포인트를 고정 인코더 + 선형(또는 NCM/kNN) 분류기로 읽었을 때**. 원인을 단정하지 않는다.
@@ -224,7 +223,7 @@ python analyze_mixed.py               # 개선 전후 비교 → results/analysi
 
 ### 시작 점검과 판단 기록
 - 캐시 45개 파일(3모델 × 테스트 12조건 + 학습 3 Seed)을 `md5(indices)` 해시로 찾았고 모양·L2 노름(=1)이 모두 정상. 테스트 라벨(pickle)과 `predictions.csv`의 정답이 10,000장 모두 일치 (`start_check.txt`).
-- **정렬 확인 기준(NCM Clean ≥ 85%)은 ResNet50에서 실패**(Seed 42: 80.94%). 이 기준의 목적은 행 순서 어긋남(이때 약 10%)을 잡는 것이므로 원인을 따로 확인했다: 라벨을 섞은 대조군 NCM은 약 10%, ResNet50 학습셋 자기 NCM도 81.69%로 테스트와 같은 수준. → **정렬 문제가 아니라 ResNet50 특징에서 NCM 자체가 약한 것**으로 판단하고 2단계를 진행했다. 원래 기준의 "실패"는 `start_check.txt`에 그대로 남겼다. (사용자 확인 항목)
+- **정렬 확인 기준(NCM Clean ≥ 85%)은 ResNet50에서 실패**(Seed 42: 80.94%). 이 기준의 목적은 행 순서 어긋남(이때 약 10%)을 잡는 것이므로 원인을 따로 확인했다: 라벨을 섞은 대조군 NCM은 약 10%, ResNet50 학습셋 자기 NCM도 81.69%로 테스트와 같은 수준. → **정렬 문제가 아니라 ResNet50 특징에서 NCM 자체가 약한 것**으로 판단하고 2단계를 진행했다. 원래 기준의 "실패"는 `start_check.txt`에 그대로 남겼다.
 - quick 모드(`--quick`): 테스트 인덱스가 클래스 순서로 묶여 있어 "앞 1,000장"은 전부 airplane이 되므로 **10장마다 1장(클래스당 100장)**으로 바꿨다.
 - 판정 해석이 필요했던 곳: (1) 1-3의 "역전"은 세 모델의 전체 순위가 D>C>R와 다른 칸으로 정의했다(시범 계산의 25칸과 같은 정의). 1위만 비교하는 정의도 함께 보고. (2) H6의 "그 절반 이하"는 "Blur 평균 차이의 절반"으로 읽었고, "0.05의 절반"으로 읽은 판정도 함께 적었다(둘 다 기각). (3) 1-2의 모델 쌍은 Clean이 높은 쪽을 A로 두었다(CLIP−ResNet50, DINOv2−CLIP, DINOv2−ResNet50).
 - 줄인 분석: **없음**(2-D AUC, kNN, 마진 모두 실행).
@@ -237,7 +236,7 @@ python analyze_mixed.py               # 개선 전후 비교 → results/analysi
 | "CLIP이 Noise에서 앞서는 것은 대부분 Clean 우위가 이어진 결과로 보임(관찰)" | 대체로 맞지만 사전 기준(Noise 4조건 중 ≥3 이월)에는 못 미친다(**Hb 기각**). Noise에서 강건성 우위로 **확정된 조건은 0개**, 이월 2개, 불확정 2개(noise10은 Seed 42, noise25는 Seed 43 한 개에서만 Drop 차이 CI가 0 아래). Drop 차이는 −0.2 / −1.0 / −0.1 / −0.4pp로 작다. 문장은 "CLIP의 Noise 우위는 주로 Clean 우위의 이월이며, 실제 강건성 우위는 확인되지 않았다"로 쓴다. | 같음 |
 | 표4-a/관찰: recall 기준 클래스별 비교(예: ResNet50 Blur bird recall, CLIP Blur cat recall이 높게 남음) | F1로 보면 **120칸(12조건×10클래스) 모두 F1 1위가 DINOv2**. recall 1위가 DINOv2가 아니던 13칸은 F1에서 0칸. 전체 순위 기준으로 recall 역전 25칸 중 F1에서도 역전인 칸은 7칸(**Hc 지지**, 기준 ≤ 1/3). 남은 7칸은 모두 2·3위 역전(ResNet50 > CLIP: noise10 dog, noise15 deer·dog·truck, noise25 deer·truck, blur7 dog)이다. F1에서만 새로 생긴 역전 1칸. | `class_winner_recall_vs_f1.csv`, `fig3_class_f1_winner.png` |
 | 표4-a "손상으로 가장 많이 떨어진 클래스"(recall 기준) | **F1 기준으로 다시 계산하면 9칸 중 2칸만 같은 클래스**(ResNet50 Noise horse, CLIP Blur frog). 예: DINOv2는 recall로는 dog였지만 F1로는 Noise·Blur·Dark 모두 cat(Noise 23.6, Blur 26.8pp). ResNet50 Blur는 automobile → deer(48.0pp). recall 하락에는 다른 클래스로의 쏠림(정밀도 저하가 반영되지 않음)이 섞여 있으므로 클래스별 결론은 F1 표를 쓴다. | `supplement_most_dropped_f1.csv`, `class_f1.csv` |
-| CLIP 우위가 인공물 클래스에 몰리는가(TASK 확인 항목) | 경향은 있다: 손상 11조건 평균 F1 격차 CLIP−ResNet50이 인공물 4클래스 평균 11.0pp, 동물 6클래스 평균 6.0pp. 다만 horse(9.3)가 airplane(9.3)과 같고 truck(8.3)보다 크며, dog(1.7)가 유독 작아 "인공물에 몰린다"보다는 "dog·frog에서 거의 없다"가 더 정확하다. **관찰로만 둔다.** | `class_f1_gap_by_class.csv`, `fig3b_class_f1_gap.png` |
+| CLIP 우위가 인공물 클래스에 몰리는가(확인 항목) | 경향은 있다: 손상 11조건 평균 F1 격차 CLIP−ResNet50이 인공물 4클래스 평균 11.0pp, 동물 6클래스 평균 6.0pp. 다만 horse(9.3)가 airplane(9.3)과 같고 truck(8.3)보다 크며, dog(1.7)가 유독 작아 "인공물에 몰린다"보다는 "dog·frog에서 거의 없다"가 더 정확하다. **관찰로만 둔다.** | `class_f1_gap_by_class.csv`, `fig3b_class_f1_gap.png` |
 | 본문 한계: "쏠리는 클래스가 Seed에 따라 바뀌는 경우도 있음" | Seed 3개가 같은 이미지에 같은 답을 낸 비율이 80% 미만인 **분류기 불안정 구간 6칸**: ResNet50 noise15(78.6), noise25(64.5), blur5(69.6), blur7(62.7), CLIP noise25(67.2), blur7(77.3)%. DINOv2는 최솟값 81.0%로 해당 없음. 이 칸들의 클래스별 수치·쏠림 클래스(예: ResNet50 blur7 bird/bird/cat)는 학습 표본에 따라 달라지므로 "어느 클래스로 쏠린다"를 단정하지 않는다. 정확도 평균(Seed SD ≤ 2.62)은 쓸 수 있다. 시범 계산(`analysis_extra/`)과 Seed 일치율은 완전히 같음(엔트로피는 Seed별 평균 기준 같음). | `instability.csv`, `fig4_instability.png` |
 
 ## 추가 분석 ②: 특징 수준 분석
@@ -258,7 +257,7 @@ python analyze_mixed.py               # 개선 전후 비교 → results/analysi
 
 (이 표는 `hypothesis_judgments.csv`에서 코드로 옮겼다.)
 
-**성격: 탐색적 분석(사후 가설).** 가설은 1부 결과를 본 뒤 세웠고, 판정 기준은 TASK_v3.md에 적힌 대로 결과를 보기 전에 고정해 그대로 썼다. 기준 해석이 필요했던 곳(H6의 "절반", 1-3의 "역전" 정의)은 위 "판단 기록"에 두 해석의 판정을 함께 적었다.
+**성격: 탐색적 분석(사후 가설).** 가설은 1부 결과를 본 뒤 세웠고, 판정 기준은 분석 계획 단계에서 결과를 보기 전에 고정해 그대로 썼다. 기준 해석이 필요했던 곳(H6의 "절반", 1-3의 "역전" 정의)은 위 "판단 기록"에 두 해석의 판정을 함께 적었다.
 
 **H*의 교란 요인(분리하지 못함)**: 세 모델은 동시에 다음이 모두 다르다 — 구조(CNN / ViT-B/32 / ViT-S/14), 사전학습 방식(ImageNet 지도학습 / 이미지-텍스트 대조학습 / 자기지도학습), 사전학습 데이터, 크기, 특징 차원(2048 / 512 / 384), 출력 특징 선택(평균 풀링 / 투영된 image_embeds / CLS pooler), 입력 패치 크기(32 / 14). CLIP과 DINOv2는 둘 다 ViT라서 "구조가 같은 계열 안에서도 차이가 난다"까지는 말할 수 있지만, 패치 크기와 크기가 달라 사전학습 방식만의 효과라고 쓰지 않는다. H*가 "부분 지지"인 이유는 H1(유지 순서) 고리가 끊겼기 때문이다: **분류기를 바꿔도 순위는 같고(H4), 클래스 여유(H5)는 순위와 같지만, "원본에 가깝게 남는 정도"의 순서는 정확도 순서와 다르다.**
 

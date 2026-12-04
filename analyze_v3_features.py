@@ -1,4 +1,4 @@
-"""TASK v3 0단계 시작 점검 + 2단계 특징 수준 분석 (기존 특징 캐시만 사용, 인코더 실행 없음).
+"""v3 추가 분석 0단계 시작 점검 + 2단계 특징 수준 분석 (기존 특징 캐시만 사용, 인코더 실행 없음).
 
   python analyze_v3_features.py --quick   # 테스트 1,000장(클래스당 100), Seed 42만 → results/analysis_v3_quick/
   python analyze_v3_features.py           # 본 실행 → results/analysis_v3/
@@ -126,7 +126,7 @@ def order_ok(vals):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--quick", action="store_true")
-    ap.add_argument("--skip-knn", action="store_true", help="시간 부족 시 kNN 생략(TASK 줄이는 순서 2번)")
+    ap.add_argument("--skip-knn", action="store_true", help="시간 부족 시 kNN 생략(시간 부족 시 첫 번째로 줄이는 항목)")
     ap.add_argument("--skip-auc", action="store_true", help="시간 부족 시 2-D 이미지 단위 AUC 생략(줄이는 순서 1번)")
     args = ap.parse_args()
     out, fig_dir = out_dirs(args.quick)
@@ -174,7 +174,7 @@ def main():
         Cn = centroids(T, yt42)
         acc = float(((X @ Cn.T).argmax(1) == y).mean() * 100)
         orig_ok &= acc >= 85
-        lines.append(f"alignment NCM seed42 clean {m}: {acc:.2f}% (TASK 기준 85%: {'OK' if acc >= 85 else 'FAIL'})")
+        lines.append(f"alignment NCM seed42 clean {m}: {acc:.2f}% (사전 기준 85%: {'OK' if acc >= 85 else 'FAIL'})")
         if acc < 85:
             # 보조 정렬 점검: 행이 어긋나면 약 10%가 나온다. 라벨을 섞은 대조군과 학습셋 자기 NCM 정확도로 원인을 구분한다.
             shuf = float(((X @ centroids(T, rng.permutation(yt42)).T).argmax(1) == y).mean() * 100)
@@ -184,7 +184,7 @@ def main():
             lines.append(f"  secondary alignment check {m}: shuffled-label NCM {shuf:.2f}%, train-set NCM {tr_acc:.2f}% "
                          f"→ {'정렬 정상(NCM 자체가 약함)' if sec else '정렬 의심'}")
         del T, X
-    lines.append(f"START CHECK: {'PASS' if ok and orig_ok else 'PASS (TASK 85% 기준은 실패, 보조 정렬 점검 통과로 진행)' if ok else 'FAIL'}")
+    lines.append(f"START CHECK: {'PASS' if ok and orig_ok else 'PASS (사전 85% 기준은 실패, 보조 정렬 점검 통과로 진행)' if ok else 'FAIL'}")
     (out / "start_check.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     log("\n".join(lines))
     if not ok:

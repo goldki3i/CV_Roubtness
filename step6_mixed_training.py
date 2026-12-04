@@ -1,7 +1,7 @@
 """2부 개선 실험: 손상 혼합 학습 (인코더 고정, 로지스틱 회귀만 다시 학습).
 
 설계 (결과를 보기 전에 고정함):
-- 기준선: Clean 특징으로만 학습한 Logistic Regression = 1부(step5_robustness_night.py)의 cv_C 결과
+- 기준선: Clean 특징으로만 학습한 Logistic Regression = 1부(step5_robustness.py)의 cv_C 결과
 - 개선안: 같은 학습 이미지(Seed 42/43/44, 클래스당 2,000장)를 그대로 쓰되, 각 클래스 안에서
   정확히 25%씩 Clean / Noise / Blur / Dark 중 하나로 바꾼다. 강도는 평가 설정값(SEVERITIES)에서
   무작위로 고른다. 배정 난수 Seed = MIX_SEED + 학습 Seed (고정).

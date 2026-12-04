@@ -190,3 +190,5 @@ data/
 
 # Spyder 설정 제외
 .spyproject/
+# 데모 출력
+results/demo/
