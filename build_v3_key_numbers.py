@@ -1,4 +1,4 @@
-"""TASK v3: 슬라이드·보고서에 쓰는 수치를 CSV에서 직접 뽑아 results/analysis_v3/key_numbers.md와 key_numbers.csv로 저장.
+"""v3 추가 분석: 슬라이드·보고서에 쓰는 수치를 CSV에서 직접 뽑아 results/analysis_v3/key_numbers.md와 key_numbers.csv로 저장.
 
   python build_v3_key_numbers.py
 
@@ -164,7 +164,7 @@ def main():
 
     df = pd.DataFrame(rows)
     df.to_csv(A / "key_numbers.csv", index=False, encoding="utf-8-sig")
-    lines = ["# key_numbers (TASK v3)", "",
+    lines = ["# key_numbers (v3 추가 분석)", "",
              "슬라이드·보고서에 쓰는 수치와 출처. `build_v3_key_numbers.py`가 CSV에서 직접 만든 표이므로 손으로 고치지 않는다.",
              "출처 경로는 `results/analysis_v3/` 기준(‘analysis_robustness_...’, ‘analysis_mixed_...’은 기존 폴더).", "",
              "| ID | 설명 | 값 | 출처 CSV | 행/조건 |", "|---|---|---|---|---|"]

@@ -1,4 +1,4 @@
-# key_numbers (TASK v3)
+# key_numbers (v3 추가 분석)
 
 슬라이드·보고서에 쓰는 수치와 출처. `build_v3_key_numbers.py`가 CSV에서 직접 만든 표이므로 손으로 고치지 않는다.
 출처 경로는 `results/analysis_v3/` 기준(‘analysis_robustness_...’, ‘analysis_mixed_...’은 기존 폴더).

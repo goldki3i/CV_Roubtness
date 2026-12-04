@@ -1,6 +1,6 @@
 """1부 결과 분석: mCA, Drop/Retention, 클래스별 recall, 모델 간 짝지은 비교.
 
-입력: results/<run>/summary.csv, per_seed.csv, predictions.csv (step5_robustness_night.py 산출물)
+입력: results/<run>/summary.csv, per_seed.csv, predictions.csv (step5_robustness.py 산출물)
 출력: results/analysis_<run>/ 의 CSV와 figures/ 의 그림
 
   python analyze_robustness.py                       # 기본 전체 실행 결과

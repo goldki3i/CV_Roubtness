@@ -1,4 +1,4 @@
-"""TASK v3 1단계: 기존 결과 보정 (predictions.csv만 사용, cv_C).
+"""v3 추가 분석 1단계: 기존 결과 보정 (predictions.csv만 사용, cv_C).
 
   python analyze_v3_correction.py --quick   # 테스트 1,000장, Seed 42만 → results/analysis_v3_quick/
   python analyze_v3_correction.py           # 본 실행 → results/analysis_v3/

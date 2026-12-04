@@ -249,15 +249,17 @@ def main():
                         "top_predicted_class": classes[int(top.argmax())],
                         "top_predicted_share": round(100 * float(top.max()) / len(pred), 3),
                     })
+                    if clf_name == "cv_C":
+                        # 짝지은 비교를 위해 모든 seed의 예측을 저장
+                        predictions.extend({
+                            "model": model, "seed": seed, "condition": kind, "level": level,
+                            "image_index": int(i), "true": classes[int(t)],
+                            "predicted": classes[int(p)], "correct": int(t == p),
+                        } for i, t, p in zip(test_idx, y_test, pred))
                     if clf_name == "cv_C" and seed == seeds[0]:
                         matrix = np.zeros((10, 10), dtype=np.int64)
                         np.add.at(matrix, (y_test, pred), 1)
                         model_matrices[(kind, level)] = matrix
-                        predictions.extend({
-                            "model": model, "condition": kind, "level": level,
-                            "image_index": int(i), "true": classes[int(t)],
-                            "predicted": classes[int(p)], "correct": int(t == p),
-                        } for i, t, p in zip(test_idx, y_test, pred))
                 summary.append({
                     "model": model, "classifier": clf_name, "condition": kind, "level": level,
                     "accuracy_mean": float(np.mean(accuracies)),

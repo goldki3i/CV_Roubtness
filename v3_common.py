@@ -1,4 +1,4 @@
-"""TASK v3 공통 도우미: 경로, 상수, predictions.csv 적재, 가설 판정 기록, 그림 스타일."""
+"""v3 추가 분석 공통 도우미: 경로, 상수, predictions.csv 적재, 가설 판정 기록, 그림 스타일."""
 from pathlib import Path
 
 import numpy as np

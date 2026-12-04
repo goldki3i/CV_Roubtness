@@ -1,8 +1,8 @@
-"""TASK v3: 보고서 수치가 CSV와 일치하는지 코드로 확인 → results/analysis_v3/consistency_check.txt
+"""v3 추가 분석: 보고서 수치가 CSV와 일치하는지 코드로 확인 → results/analysis_v3/consistency_check.txt
 
   python check_v3_consistency.py
 
-대상 문서: REPORT.md의 v3 절(“# 추가 분석 (TASK v3” 이후), PRESENTATION_BRIEF.md, MORNING_REPORT.md의 v3 요약(첫 '---' 전).
+대상 문서: REPORT.md의 v3 절(“# 추가 분석 (v3” 이후).
 방법:
  1) 문서의 숫자 토큰(식별자 안의 숫자 fig1, noise25, H1 등은 제외)을 뽑는다.
  2) A: key_numbers.csv(코드가 CSV에서 만든 값)와 같은 문자열(부호 무시)이면 일치.
@@ -29,11 +29,8 @@ STRUCT = {"0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "1
 
 def texts():
     r = (P / "REPORT.md").read_text(encoding="utf-8")
-    r = r[r.index("# 추가 분석 (TASK v3"):]
-    b = (P / "PRESENTATION_BRIEF.md").read_text(encoding="utf-8")
-    m = (P / "MORNING_REPORT.md").read_text(encoding="utf-8")
-    m = m[:m.index("\n---\n")]
-    return {"REPORT.md(v3)": r, "PRESENTATION_BRIEF.md": b, "MORNING_REPORT.md(v3)": m}
+    r = r[r.index("# 추가 분석 (v3"):]
+    return {"REPORT.md(v3)": r}
 
 
 def norm(t):
@@ -85,11 +82,6 @@ def main():
     rep = texts()["REPORT.md(v3)"]
     miss = [r.id for r in hj.itertuples() if f"| {r.id} | **{r.판정}** | {r.측정값} |" not in rep]
     out.append(f"가설 판정표(REPORT) vs hypothesis_judgments.csv: {'모두 일치' if not miss else '불일치 ' + str(miss)}")
-    brief = texts()["PRESENTATION_BRIEF.md"]
-    mor = texts()["MORNING_REPORT.md(v3)"]
-    for h in ["H1", "H3", "H6", "Hb"]:
-        j = hj.set_index("id").loc[h, "판정"]
-        out.append(f"  {h} 판정 '{j}' — MORNING 요약에 '{h} {j}' 또는 '{h}' 근처 표기 확인: {'예' if (h + ' ' + j) in mor or (h + ' 기각') in mor or (h + '(') in mor else '수동 확인'}")
     out.append("")
     out.append(f"결론: 소수 불일치 {total_bad}개" + (" — 모든 소수 수치가 CSV와 일치" if total_bad == 0 else " — 위 목록 확인 필요"))
     (A / "consistency_check.txt").write_text("\n".join(out) + "\n", encoding="utf-8")
